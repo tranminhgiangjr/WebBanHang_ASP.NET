@@ -24,19 +24,19 @@
                 /*            height: 280px;*/
                 padding: 5px 0px 0px 0px;
             }
-        .thuonghieu{
-            width: 100%;
+    .thuonghieu{
+        width: 100%;
+    }
+        .thuonghieu .posts{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 5px;
         }
-            .thuonghieu .posts{
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                gap: 5px;
+            .thuonghieu .posts .post-item {
+                width: 100%;
+                padding: 5px 0px 0px 0px;
             }
-                .thuonghieu .posts .post-item {
-                    width: 100%;
-                    padding: 5px 0px 0px 0px;
-                }
     .footer-content {
         flex-direction: column;
         width: 100%;
@@ -44,6 +44,34 @@
     }
 
     .footer-column {
+        width: 100%;
+    }
+
+    .khuyenmai,
+    .sanpham {
+        width: 100%;
+    }
+
+        .khuyenmai .posts,
+        .sanpham .posts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+            .khuyenmai .posts .post-item,
+            .sanpham .posts .post-item {
+                width: 100%;
+                padding: 5px 0px 0px 0px;
+            }
+    .sanpham .search form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sanpham .search input,
+    .sanpham .search button {
         width: 100%;
     }
 }

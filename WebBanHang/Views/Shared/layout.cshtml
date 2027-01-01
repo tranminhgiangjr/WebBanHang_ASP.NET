@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.title</title>
+    <link href="~/assets/style.css" rel="stylesheet" />
+    <link href="~/assets/mobile-style.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="img">
+                <img src="https://png.pngtree.com/png-clipart/20230207/original/pngtree-beauty-logo-design-png-image_8947095.png" />
+            </div>
+            <div class="name">
+                <a href="/">BUFFET</a>
+            </div>
+        </div>
+        <div class="menu">
+            <div class="menu-item">
+                <a href="~/Home/Index">Trang chủ</a>
+            </div>
+            <div class="menu-item">
+                <a href="~/SanPham/Index">Sản phẩm</a>
+            </div>
+            <div class="menu-item">
+                <a href="#">Liên hệ</a>
+            </div>
+        </div>
+        <div class="action">
+            <a href="#">Đăng nhập</a>
+        </div>
+    </div>
+    @RenderBody()
+    <footer class="footer">
+        <div class="footer-content contentbody">
+            <div class="footer-column">
+                <h3>BUFFET</h3>
+                <p>Khám phá các ưu đãi và món ăn ngon dành cho mọi bữa tiệc.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Liên kết</h4>
+                <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+                <a href="@Url.Action("SanPham", "Home")">Sản phẩm</a>
+                <a href="#">Liên hệ</a>
+            </div>
+            <div class="footer-column">
+                <h4>Liên hệ</h4>
+                <p>Điện thoại: 0123 456 789</p>
+                <p>Email: buffet@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2023 - Bản quyền thuộc về công ty TNHH BUFFET
+        </div>
+    </footer>
+</body>
+</html>

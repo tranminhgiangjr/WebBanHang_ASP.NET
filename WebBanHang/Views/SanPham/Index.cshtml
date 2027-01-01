@@ -1,0 +1,35 @@
+﻿@model List<WebBanHang.Models.SanPham>  
+@{
+    ViewBag.title = "Sản phẩm";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+<div class="sanpham contentbody">
+    <div class="search">
+        <form method="get">
+            <input placeholder="Tên sản phẩm" type="text" name="tenSanPham" value="@ViewBag.tenSanPham"/>
+            <input placeholder="Mô tả" type="text" name="moTa" value="@ViewBag.moTa"/>
+            <input placeholder="Giá" type="number" name="gia" value="@(ViewBag.gia!=null?ViewBag.gia:"")"/>
+            <button type="submit">Tìm kiếm</button>
+        </form>
+    </div>
+    <h3 class="title">Sản Phẩm</h3>
+    <p>Khám phá nhiều ưu đãi hấp dẫn</p>
+    <div class="posts">
+        @foreach (var item in Model)
+        {
+            <a href="#" class="post-item">
+                <div class="content">
+                    <div class="img"></div>
+                    <div class="name">
+                        <h3 href="#">@item.TenSanPham</h3>
+                        <p>@item.MoTa</p>
+                    </div>
+                    <div class="price">
+                        <span>@((item.DonGia??0).ToString("#,0"))đ</span>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+</div>
+
