@@ -239,21 +239,6 @@ body {
         box-shadow: 0 0 0 2px rgba(255, 68, 61, 0.12);
     }
 
-    .sanpham .search button {
-        height: 42px;
-        border: none;
-        border-radius: 6px;
-        background: #ff443d;
-        color: #fff;
-        font-weight: bold;
-        padding: 0 20px;
-        cursor: pointer;
-    }
-
-    .sanpham .search button:hover {
-        background: #cc3535;
-    }
-
 .thuonghieu {
     /*    margin-bottom: 10px*/
 }
@@ -363,4 +348,9 @@ body {
     text-align: center;
     padding: 15px;
     font-size: 13px;
+}
+
+.form-horizontal{
+    width: 70%;
+    margin: 0 auto;
 }

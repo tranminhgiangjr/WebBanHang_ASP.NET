@@ -157,6 +157,7 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\layout.cshtml" />
     <Content Include="Views\SanPham\Index.cshtml" />
+    <Content Include="Views\SanPham\ThemMoi.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

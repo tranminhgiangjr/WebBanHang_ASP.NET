@@ -1,0 +1,86 @@
+﻿@model WebBanHang.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm mới sản phẩm";
+    Layout = "~/Views/Shared/layout.cshtml";
+}
+<form action="~/SanPham/ThemMoi" method="post">
+    <div class="form-horizontal">
+        <h4>Thêm mới sản phẩm</h4>
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            <label class="control-label col-md-2">Tên sản phẩm</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TenSanPham, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TenSanPham, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Mô tả</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.MoTa, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Giá</label>
+            <div class="col-md-2">
+                @Html.EditorFor(model => model.DonGia, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                @Html.ValidationMessageFor(model => model.DonGia, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">Thời gian tạo</label>
+            <div class="col-md-3">
+                <input type="datetime-local" name="ThoiGianTao" class="form-control" value="@string.Format("{0:yyyy-dd-MM HH:mm}",Model.ThoiGianTao)" />
+                @Html.ValidationMessageFor(model => model.ThoiGianTao, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group mt-2">
+            <div class="col-md-12 d-flex align-items-center gap-2">
+                <label>Màu sắc</label>
+                <input type="color" name="MauSac" value="@Model.MauSac" />
+                @Html.ValidationMessageFor(model => model.MauSac, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">Phân loại</label>
+            <div class="col-md-3">
+                <select class="form-control" name="PhanLoai">
+                    <option value="Loại 1" @(Model.PhanLoai == "Loại 1" ? "selected" : "")>Loại 1</option>
+                    <option value="Loại 2" @(Model.PhanLoai == "Loại 2" ? "selected" : "")>Loại 2</option>
+                </select>
+                @Html.ValidationMessageFor(model => model.PhanLoai, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group mt-2">
+
+            <div class="col-md-12 d-flex align-items-center gap-2">
+                <label>Hết Hàng</label>
+                <input type="checkbox" name="HetHang" value="true" @(Model.HetHang == true ? "checked" : "") />
+                @Html.ValidationMessageFor(model => model.HetHang, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">Email Nhà Cung Cấp</label>
+            <div class="col-md-10">
+                <input type="email" name="EmailNCC" value="@Model.EmailNCC" class="form-control" />
+                @Html.ValidationMessageFor(model => model.EmailNCC, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2">SĐT Nhà Cung Cấp</label>
+            <div class="col-md-10">
+                <input type="text" name="SoDienThoaiNCC" value="@Model.SoDienThoaiNCC" class="form-control" />
+                @Html.ValidationMessageFor(model => model.SoDienThoaiNCC, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-success mt-1" />
+            </div>
+        </div>
+    </div>
+</form>

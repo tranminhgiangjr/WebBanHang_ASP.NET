@@ -6,16 +6,17 @@
 <div class="sanpham contentbody">
     <div class="search">
         <form method="get">
-            <input placeholder="Tên sản phẩm" type="text" name="tenSanPham" value="@ViewBag.tenSanPham"/>
-            <input placeholder="Mô tả" type="text" name="moTa" value="@ViewBag.moTa"/>
-            <input placeholder="Giá" type="number" name="gia" value="@(ViewBag.gia!=null?ViewBag.gia:"")"/>
-            <button type="submit">Tìm kiếm</button>
+            <input placeholder="Tên sản phẩm" type="text" name="tenSanPham" value="@ViewBag.tenSanPham" />
+            <input placeholder="Mô tả" type="text" name="moTa" value="@ViewBag.moTa" />
+            <input placeholder="Giá" type="number" name="gia" value="@(ViewBag.gia!=null?ViewBag.gia:"")" />
+            <button type="submit" class="btn btn-danger p-2">Tìm kiếm</button>
+            <a href="~/SanPham/ThemMoi" class="btn btn-success p-2">Thêm mới</a>
         </form>
     </div>
     <h3 class="title">Sản Phẩm</h3>
     <p>Khám phá nhiều ưu đãi hấp dẫn</p>
     <div class="posts">
-        @foreach (var item in Model)
+        @foreach (var item in Model.OrderByDescending(m=>m.ID))
         {
             <a href="#" class="post-item">
                 <div class="content">
